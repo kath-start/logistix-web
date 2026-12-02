@@ -1,0 +1,432 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOGISTIX — Dashboard Ejecutivo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F294A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E3A5F',
+        'on-primary-container': '#D5E3FF',
+        'background': '#F3F5F8',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-soft': '#DCFCE7',
+        'on-success-soft': '#14532D',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-soft': '#FFEDD5',
+        'on-warning-soft': '#7C2D12',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FEE2E2',
+        'on-error-soft': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-screen w-full flex">
+
+    <!-- Fixed Left Sidebar -->
+    <aside class="w-60 shrink-0 bg-primary text-on-primary min-h-screen flex flex-col justify-between p-gutter-lg">
+      <div class="flex flex-col gap-section">
+        <!-- Brand -->
+        <div class="flex items-center gap-gutter-md px-2 pt-1">
+          <div class="w-9 h-9 rounded bg-surface text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]">local_shipping</span>
+          </div>
+          <div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary tracking-wide block">LOGISTIX</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">Enterprise ERP</span>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="Menú principal" class="flex flex-col gap-gutter-xs">
+          <a href="LogistixDashboard.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded bg-primary-container text-on-primary">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="inventario.html" class="flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Inventario</span>
+          </a>
+          <button type="button" data-mod="Almacenes" class="side-mod flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary text-left">
+            <span class="material-symbols-outlined text-[20px]">warehouse</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Almacenes</span>
+          </button>
+          <button type="button" data-mod="Proveedores" class="side-mod flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary text-left">
+            <span class="material-symbols-outlined text-[20px]">handshake</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Proveedores</span>
+          </button>
+          <button type="button" data-mod="Compras" class="side-mod flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary text-left">
+            <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Compras</span>
+          </button>
+          <button type="button" data-mod="Pedidos y Despachos" class="side-mod flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary text-left">
+            <span class="material-symbols-outlined text-[20px]">package_2</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Pedidos y Despachos</span>
+          </button>
+          <button type="button" data-mod="Reportes" class="side-mod flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary text-left">
+            <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Reportes</span>
+          </button>
+          <button type="button" data-mod="Usuarios y Roles" class="side-mod flex items-center gap-gutter-md px-3 py-2.5 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary text-left">
+            <span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Usuarios y Roles</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- User Role Footer -->
+      <div class="p-3 rounded bg-primary-container flex items-center gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKBsA04pCx0YxUliZIE7QUNyZnN3N5Vp8Dwdo1Uoe0xIFK4z8-BRoUZunzT_GliPGMBe0VamzghlF8Jafu5eXluEc1KwNdw9T-oFyiUVbnLsr8nLmAnU5OxUd2uN14wTlpRDqRml-6UxiXH7HxU_E12k9T-hqCEt7_6TUwCtUd3zTyuD5ml7bbAwi83LXvWYkxEaoGyNKte-L4E6c-4Rs5Mem6MavLnXFwGlly3C8_ViTK5ODJtmNhqXGqoXGSMR-X" alt="Carlos Méndez" class="w-9 h-9 rounded-full object-cover shrink-0">
+        <div class="min-w-0">
+          <p data-design-text-token="title-md" class="font-body text-title-md text-on-primary truncate">Carlos Méndez</p>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container">Administrador</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="h-16 bg-surface border-b border-outline-variant px-page-margin flex items-center justify-between gap-gutter-lg">
+        <div class="relative w-80">
+          <span class="material-symbols-outlined text-[18px] text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+          <input type="search" placeholder="Buscar SKU, pedido, proveedor..." class="w-full pl-9 pr-4 py-2 rounded bg-surface-container-low border border-outline-variant text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <select id="header-warehouse" class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option>Todos los almacenes</option>
+            <option>Almacén Central</option>
+            <option>Almacén Norte</option>
+            <option>Almacén Sur</option>
+          </select>
+
+          <button type="button" aria-label="Alertas del sistema" class="w-9 h-9 rounded bg-surface-container-low border border-outline-variant text-primary flex items-center justify-center hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Content -->
+      <main class="p-page-margin flex flex-col gap-section">
+
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Resumen Operativo</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Control en tiempo real de inventario, compras y despachos</p>
+          </div>
+          <a href="inventario.html" class="inline-flex items-center gap-gutter-sm px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-container">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Gestionar inventario</span>
+          </a>
+        </div>
+
+        <!-- KPI Row 1 (4 cards) -->
+        <section aria-label="Indicadores de inventario" class="grid grid-cols-4 gap-gutter-lg">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total de productos</span>
+              <span class="material-symbols-outlined text-[20px] text-primary">inventory_2</span>
+            </div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">1,284</p>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">3 almacenes activos</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Productos disponibles</span>
+              <span class="material-symbols-outlined text-[20px] text-success">check_circle</span>
+            </div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-success tabular-nums">1,196</p>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">93.1% del catálogo</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Stock bajo / crítico</span>
+              <span class="material-symbols-outlined text-[20px] text-warning">warning</span>
+            </div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-warning tabular-nums">34</p>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-error">8 en nivel crítico</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Valor del inventario</span>
+              <span class="material-symbols-outlined text-[20px] text-primary">payments</span>
+            </div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">$482,950</p>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-success">+4.2% este mes</span>
+          </article>
+        </section>
+
+        <!-- KPI Row 2 (3 cards) -->
+        <section aria-label="Indicadores operativos" class="grid grid-cols-3 gap-gutter-lg">
+          <article class="rounded-lg bg-surface border border-outline-variant p-gutter-lg flex items-center justify-between">
+            <div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total de pedidos</span>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">318</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-surface-container text-primary font-label text-label-md">25 en proceso</span>
+          </article>
+
+          <article class="rounded-lg bg-surface border border-outline-variant p-gutter-lg flex items-center justify-between">
+            <div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Compras pendientes</span>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-warning tabular-nums">19</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-warning-soft text-on-warning-soft font-label text-label-md">Por recibir</span>
+          </article>
+
+          <article class="rounded-lg bg-surface border border-outline-variant p-gutter-lg flex items-center justify-between">
+            <div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Despachos realizados</span>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-success tabular-nums">274</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-md">98.2% a tiempo</span>
+          </article>
+        </section>
+
+        <!-- Charts Row -->
+        <section aria-label="Gráficos estadísticos" class="grid grid-cols-2 gap-gutter-lg">
+          <article class="rounded-lg bg-surface border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Movimientos de almacén</h2>
+              <span id="mov-detail" data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">Vie: 184 entradas · 142 salidas</span>
+            </div>
+            <div id="chart-movements" class="grid grid-cols-7 items-end gap-gutter-sm h-40 pt-4"></div>
+            <div class="flex items-center gap-gutter-xl pt-2 border-t border-outline-variant">
+              <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-success"></span> Entradas</span>
+              <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span> Salidas</span>
+            </div>
+          </article>
+
+          <article class="rounded-lg bg-surface border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Compras y despachos (6 meses)</h2>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-success tabular-nums">Dic: 274 despachos</span>
+            </div>
+            <div id="chart-orders" class="grid grid-cols-6 items-end gap-gutter-md h-40 pt-4"></div>
+            <div class="flex items-center gap-gutter-xl pt-2 border-t border-outline-variant">
+              <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-warning"></span> Compras</span>
+              <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span> Despachos</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Bottom Grid: Alerts + Latest Operations -->
+        <section class="grid grid-cols-3 gap-gutter-lg">
+          <!-- Important Alerts -->
+          <article class="rounded-lg bg-surface border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Alertas importantes</h2>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="p-gutter-md rounded bg-error-soft border border-error-soft flex items-start justify-between gap-2">
+                <div>
+                  <p class="font-body text-title-md text-on-error-soft">SKU-EM-108 · Cajas Kraft M</p>
+                  <p class="font-body text-body-md text-on-error-soft tabular-nums">Stock: 12 uds (Mínimo: 50)</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-error text-on-error font-label text-label-md">Crítico</span>
+              </div>
+
+              <div class="p-gutter-md rounded bg-warning-soft flex items-start justify-between gap-2">
+                <div>
+                  <p class="font-body text-title-md text-on-warning-soft">SKU-EL-042 · Sensor RFID</p>
+                  <p class="font-body text-body-md text-on-warning-soft tabular-nums">Stock: 18 uds (Mínimo: 25)</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-md">Bajo</span>
+              </div>
+
+              <div class="p-gutter-md rounded bg-surface-container-low flex items-start justify-between gap-2">
+                <div>
+                  <p class="font-body text-title-md text-on-surface">OC-2026-089 · TechSupply</p>
+                  <p class="font-body text-body-md text-on-surface-variant">Recepción programada hoy 16:00</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-md">Hoy</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Latest Operations Table -->
+          <article class="col-span-2 rounded-lg bg-surface border border-outline-variant overflow-hidden flex flex-col">
+            <div class="p-gutter-xl border-b border-outline-variant flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Últimas operaciones</h2>
+              <a href="inventario.html" class="font-label text-label-md text-primary hover:underline">Ir a inventario</a>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant">Referencia</th>
+                  <th class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant">Operación</th>
+                  <th class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant">Almacén</th>
+                  <th class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface-variant">Estado</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-primary">DSP-4091</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">Despacho a Cliente Norte (45 uds)</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant">Almacén Central</td>
+                  <td class="px-gutter-lg py-gutter-md"><span class="px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-md">Entregado</span></td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-primary">OC-2026-089</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">Orden de compra TechSupply SA</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant">Almacén Norte</td>
+                  <td class="px-gutter-lg py-gutter-md"><span class="px-2.5 py-1 rounded-full bg-warning-soft text-on-warning-soft font-label text-label-md">Pendiente</span></td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-primary">TRF-114</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">Transferencia interna (80 uds)</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant">Central → Sur</td>
+                  <td class="px-gutter-lg py-gutter-md"><span class="px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-md">Completada</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <!-- Toast -->
+    <div id="log-toast" class="hidden fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded bg-primary text-on-primary shadow-lg">
+      <span id="log-toast-text" class="font-label text-label-md"></span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var movData = [
+        { d: 'Lun', in: 65, out: 50, txt: 'Lun: 130 entradas · 100 salidas' },
+        { d: 'Mar', in: 72, out: 60, txt: 'Mar: 144 entradas · 120 salidas' },
+        { d: 'Mié', in: 58, out: 64, txt: 'Mié: 116 entradas · 128 salidas' },
+        { d: 'Jue', in: 80, out: 68, txt: 'Jue: 160 entradas · 136 salidas' },
+        { d: 'Vie', in: 92, out: 71, txt: 'Vie: 184 entradas · 142 salidas' },
+        { d: 'Sáb', in: 44, out: 35, txt: 'Sáb: 88 entradas · 70 salidas' },
+        { d: 'Dom', in: 25, out: 18, txt: 'Dom: 50 entradas · 36 salidas' }
+      ];
+      var movEl = document.getElementById('chart-movements');
+      var movDetail = document.getElementById('mov-detail');
+      movData.forEach(function (item) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'flex flex-col items-center justify-end gap-1.5 h-full';
+        btn.innerHTML =
+          '<div class="flex items-end gap-1 h-28">' +
+            '<div class="w-3 rounded-t-sm bg-success" style="height: ' + item.in + '%;"></div>' +
+            '<div class="w-3 rounded-t-sm bg-primary" style="height: ' + item.out + '%;"></div>' +
+          '</div>' +
+          '<span class="font-label text-label-md text-on-surface-variant">' + item.d + '</span>';
+        btn.addEventListener('click', function () { movDetail.textContent = item.txt; });
+        movEl.appendChild(btn);
+      });
+
+      var ordData = [
+        { m: 'Jul', c: 48, d: 68 },
+        { m: 'Ago', c: 55, d: 72 },
+        { m: 'Sep', c: 62, d: 75 },
+        { m: 'Oct', c: 58, d: 84 },
+        { m: 'Nov', c: 70, d: 88 },
+        { m: 'Dic', c: 64, d: 95 }
+      ];
+      var ordEl = document.getElementById('chart-orders');
+      ordData.forEach(function (item) {
+        var col = document.createElement('div');
+        col.className = 'flex flex-col items-center justify-end gap-1.5 h-full';
+        col.innerHTML =
+          '<div class="flex items-end gap-1.5 h-28">' +
+            '<div class="w-3.5 rounded-t-sm bg-warning" style="height: ' + item.c + '%;"></div>' +
+            '<div class="w-3.5 rounded-t-sm bg-primary" style="height: ' + item.d + '%;"></div>' +
+          '</div>' +
+          '<span class="font-label text-label-md text-on-surface-variant">' + item.m + '</span>';
+        ordEl.appendChild(col);
+      });
+
+      var tTimer = null;
+      document.querySelectorAll('.side-mod').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var t = document.getElementById('log-toast');
+          document.getElementById('log-toast-text').textContent = 'Módulo "' + b.getAttribute('data-mod') + '" disponible en el siguiente bloque';
+          t.classList.remove('hidden');
+          clearTimeout(tTimer);
+          tTimer = setTimeout(function () { t.classList.add('hidden'); }, 2200);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
